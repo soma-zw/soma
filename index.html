@@ -1,8 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Soma | The Ai Student Web Browser</title>
 <link rel="icon" type="image/png" href="images/icon.png">
 <meta name="description" content="Soma Browser is the first AI web browser built for students: a shield against the harsh internet, a context-aware school sidebar, and Boomer, a search engine made for learners.">
@@ -433,7 +429,7 @@
   color: rgba(247,242,231,0.8);
 }
   /* ---------------- BENCHMARKS ---------------- */
-  .bench-section { background:var(--ink); color:var(--paper); border-radius:20px; padding:64px 56px 56px; margin-bottom:100px; }
+  .bench-section { background:var(--ink); color:var(--paper); border-radius:0; padding:64px max(56px, calc((100% - var(--max)) / 2 + 16px)) 56px; margin-bottom:100px; }
   .bench-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:48px; flex-wrap:wrap; }
   .bench-head .eyebrow { color:rgba(247,242,231,0.55); }
   .bench-head h2 { font-family:'Inter', sans-serif; font-size:clamp(32px, 3.5vw, 42px); font-weight:400; max-width:20ch; letter-spacing:-0.02em; line-height:1.1; margin-top:16px; color:var(--paper); }
@@ -471,6 +467,24 @@
   .accordion-item:first-of-type { border-top: 1px solid var(--line); }
   .accordion-icon { width: 24px; height: 24px; background: var(--paper-2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--dusk-deep); }
 
+  /* ---------------- SAFE BROWSING SHOWCASE ---------------- */
+  .safe { margin: 0 0 80px; }
+  .safe-intro { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "title text" "actions actions"; column-gap: 56px; align-items: center; padding: 32px clamp(18px, 4vw, 56px) 28px; }
+  .safe-intro h2 { grid-area: title; font-family: 'Inter', sans-serif; font-size: clamp(28px, 3vw, 36px); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
+  .safe-intro h2 span { color: var(--dusk); }
+  .safe-intro p { grid-area: text; font-size: 15px; color: var(--dusk-deep); max-width: 62ch; }
+  .safe-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .safe-btn { padding: 10px 18px; border-radius: 6px; border: 1px solid var(--line); background: var(--card-bg); font-size: 14px; font-weight: 600; }
+  .safe-btn-dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .safe-art { position: relative; width: 100%; height: clamp(300px, 43vw, 620px); overflow: hidden; background: var(--umber); }
+  .safe-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .safe-ui { position: absolute; top: 9%; left: 50%; transform: translateX(-50%); width: min(92%, 1160px); max-width: none; border-radius: 10px 10px 0 0; box-shadow: 0 20px 60px rgba(0,0,0,0.28); }
+  @media (max-width:900px){
+    .safe-intro { grid-template-columns: 1fr; grid-template-areas: "title" "text" "actions"; row-gap: 10px; padding: 28px 18px 24px; }
+    .safe-actions { margin-top: 8px; }
+    .safe-ui { width: 128%; }
+  }
+
   .stacked-section { padding: 80px 0 140px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; }
   .stacked-left { position: sticky; top: 120px; align-self: start; }
   .stacked-left h2 { font-family: 'Inter', sans-serif; font-size: clamp(32px, 3.5vw, 42px); font-weight: 400; margin: 16px 0; line-height: 1.1; letter-spacing: -0.02em; }
@@ -497,6 +511,7 @@
     transition: opacity 0.7s ease calc(var(--i) * 90ms), transform 0.9s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 90ms);
   }
   .arc-stage.in .arc-tile { opacity: 1; transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+  @media (min-width:901px){ .arc-stage.in .arc-tile { transition: none; } }
   .arc-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; display: block; }
 
   .arc-copy { position: absolute; left: 50%; top: 32%; transform: translateX(-50%); width: min(600px, 92%); text-align: center; }
@@ -571,7 +586,7 @@
 
   .testimonial-section { padding: 100px 0; text-align: center; }
   .scroll-text { font-family: 'Newsreader', serif; font-size: clamp(32px, 5vw, 64px); font-weight: 500; color: #ccc; max-width: 900px; margin: 0 auto; line-height: 1.2; }
-  .char { color: #ccc; transition: color 0.3s ease; }
+  .char { color: #ccc; }
   .char.active { color: var(--ink); }
 
   /* ---------------- RESPONSIVE ---------------- */
@@ -622,13 +637,10 @@
     .footer-top{ grid-template-columns:1fr; gap:40px; }
   }
 </style>
-</head>
-<body>
-
 <header id="site-header">
   <div class="wrap"> 
     <a href="" class="logo-container">
-      <img src="images/logo 1.png" alt="Soma Logo" class="logo-img" id="header-logo">
+      <img src="images/logo-1.png" alt="Soma Logo" class="logo-img" id="header-logo">
       <span class="logo">soma</span>
     </a>
 
@@ -659,7 +671,7 @@
   <section class="hero" style="padding:0;">
     <div class="hero-inner">
       <div class="wrap">
-        <h1>The AI backbone for African schools</h1>
+        <h1>The Ai backbone for African schools</h1>
         <p class="hero-sub">The first AI web browser made for students, teachers and parents: safer browsing, smarter study and your whole school in one sidebar.</p>
         
         <div class="ai-chat-box">
@@ -705,45 +717,31 @@
 
   <!-- INSERTED PRODUCTS PAGE -->
   <section class="products-section">
-    <div class="wrap">
-      
-      <!-- Split Accordion -->
-      <div class="split-section">
-        <div class="split-left">
-          <span class="eyebrow">Soma Browser</span>
-          <h2>The web, <span>made safe</span> for students</h2>
-          <div class="image-placeholder"><img src="images/image.png" alt="Soma Browser interface"></div>
+      <!-- Safe browsing showcase -->
+      <div class="safe">
+        <div class="safe-intro">
+          <h2>The web, <span>made safe</span><br>for students</h2>
+          <p>The internet is harsh, with threats and content no student should see. Soma Browser acts as a shield between students and the open web, staying fast, focused and built for learning.</p>
+          <div class="safe-actions">
+            <a href="download.html" class="safe-btn safe-btn-dark">Download Soma Browser</a>
+            <a href="products.html" class="safe-btn">Learn more</a>
+          </div>
         </div>
-        <div class="split-right">
-          <p class="split-desc">The internet is harsh, with threats and content no student should see. Soma Browser acts as a shield between students and the open web, staying fast, focused and built for learning.</p>
-          
-          <div class="accordion-item">
-            Shield against threats and inappropriate content <div class="accordion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="safe-art">
+            <img class="safe-bg" src="images/d.jpg" alt="">
+            <img class="safe-ui" src="images/image.png" alt="Soma Browser interface">
           </div>
-          <div class="accordion-item">
-            Boomer search, best results first <div class="accordion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 5v14M5 12h14"/></svg></div>
-          </div>
-          <div class="accordion-item">
-            Weekly security updates <div class="accordion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 5v14M5 12h14"/></svg></div>
-          </div>
-          <div class="accordion-item">
-            Private: your school never sees what you browse <div class="accordion-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 5v14M5 12h14"/></svg></div>
-          </div>
-          
-          <br>
-          <p style="font-family:'Inter', sans-serif; font-size: 14px; color: var(--dusk);">Everything a student needs, from browsing to school life, in one safe window.</p>
-          <a href="download.html" class="btn btn-ghost" style="width: max-content; border-radius: 4px; margin-top: 16px;color: #000000; border-color: var(--line);">Download Soma Browser</a>
-        </div>
       </div>
+
       <!-- Benchmarks -->
-      <!-- NOTE: scores are PLACEHOLDERS. Replace the numbers in `benchData` in the script at the bottom with real test results before publishing. -->
+      <!-- Add real test results to `benchData` in the script at the bottom. A null score shows as "Pending". -->
       <div class="bench-section">
         <div class="bench-head">
           <div>
             <span class="eyebrow">Benchmarks</span>
             <h2>How Soma <span>stacks up</span></h2>
           </div>
-          <p>Soma Browser, Soma AI and Boomer Search, measured against the tools students use today.</p>
+          <p>Soma Browser, Soma AI and Boomer Search, to be tested against the tools students use today.</p>
         </div>
         <div class="bench-grid" id="bench-grid">
           <div class="bench-col" data-key="browser">
@@ -756,7 +754,7 @@
 
           <div class="bench-col" data-key="ai">
             <span class="bench-tag">School AI</span>
-            <div class="bench-title"><img src="images/soma%20ai.png" alt="Soma AI logo"><h3>Soma AI</h3></div>
+            <div class="bench-title"><img src="images/soma-ai.png" alt="Soma AI logo"><h3>Soma AI</h3></div>
             <p class="bench-desc">Evaluates AI assistants on school-context questions such as timetables, results, events and syllabus-based tutoring.</p>
             <div class="bench-metric">Answer Accuracy · higher is better</div>
             <div class="bench-rows"></div>
@@ -772,6 +770,8 @@
         </div>
       </div>
 
+    <div class="wrap">
+      
       <!-- Header -->
       <div class="page-header">
         <div>
@@ -1144,18 +1144,17 @@
   quote.innerHTML = text.split('').map(char => `<span class="char">${char}</span>`).join('');
   const chars = document.querySelectorAll('.char');
 
-  window.addEventListener('scroll', () => {
-    const scrollPos = window.scrollY;
-    const sectionTop = quote.getBoundingClientRect().top + window.scrollY - 500;
-    
-    chars.forEach((char, index) => {
-      if (scrollPos > sectionTop + (index * 10)) {
-        char.classList.add('active');
-      } else {
-        char.classList.remove('active');
-      }
-    });
-  });
+  // Fill the quote in step with the scroll: starts as it enters, done by mid-screen
+  const fillQuote = () => {
+    const r = quote.getBoundingClientRect(), vh = window.innerHeight;
+    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
+    const p = atEnd ? 1 : Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.4 + r.height / 2)));
+    const n = Math.round(p * chars.length);
+    chars.forEach((char, i) => char.classList.toggle('active', i < n));
+  };
+  window.addEventListener('scroll', fillQuote, { passive: true });
+  window.addEventListener('resize', fillQuote);
+  fillQuote();
 
 // header scroll state and logo swapping
   const header = document.getElementById('site-header');
@@ -1167,7 +1166,7 @@
       headerLogo.src = 'images/logo.png'; // Black text logo
     } else { 
       header.classList.remove('scrolled'); 
-      headerLogo.src = 'images/logo 1.png'; // White text logo
+      headerLogo.src = 'images/logo-1.png'; // White text logo
     }
   };
   window.addEventListener('scroll', onScroll, { passive:true });
@@ -1248,25 +1247,25 @@
   const benchColors = ['#e6a58a', '#8fb0c4', '#d6c08c', '#a9c4a0', '#b9a3d6'];
   const benchData = {
     browser: [
-      { name: 'Soma Browser',   score: 99.1, logo: 'images/browse.ico', soma: true },
-      { name: 'Brave',          score: 91.4, logo: fav('brave.com') },
-      { name: 'Microsoft Edge', score: 86.7, logo: fav('microsoftedge.com') },
-      { name: 'Google Chrome',  score: 82.3, logo: fav('chrome.google.com') },
-      { name: 'Firefox',        score: 80.9, logo: fav('firefox.com') }
+      { name: 'Soma Browser',   score: null, logo: 'images/browse.ico', soma: true },
+      { name: 'Brave',          score: null, logo: fav('brave.com') },
+      { name: 'Microsoft Edge', score: null, logo: fav('microsoftedge.com') },
+      { name: 'Google Chrome',  score: null, logo: fav('chrome.google.com') },
+      { name: 'Firefox',        score: null, logo: fav('firefox.com') }
     ],
     ai: [
-      { name: 'Soma AI',  score: 94.6, logo: 'images/logo.png', soma: true },
-      { name: 'ChatGPT',  score: 61.2, logo: fav('chatgpt.com') },
-      { name: 'Gemini',   score: 58.8, logo: fav('gemini.google.com') },
-      { name: 'Claude',   score: 57.5, logo: fav('claude.ai') },
-      { name: 'Copilot',  score: 52.1, logo: fav('copilot.microsoft.com') }
+      { name: 'Soma AI',  score: null, logo: 'images/logo.png', soma: true },
+      { name: 'ChatGPT',  score: null, logo: fav('chatgpt.com') },
+      { name: 'Gemini',   score: null, logo: fav('gemini.google.com') },
+      { name: 'Claude',   score: null, logo: fav('claude.ai') },
+      { name: 'Copilot',  score: null, logo: fav('copilot.microsoft.com') }
     ],
     search: [
-      { name: 'Boomer',       score: 92.3, logo: 'images/boomer.png', soma: true },
-      { name: 'Google',       score: 84.0, logo: fav('google.com') },
-      { name: 'Bing',         score: 77.5, logo: fav('bing.com') },
-      { name: 'DuckDuckGo',   score: 73.2, logo: fav('duckduckgo.com') },
-      { name: 'Brave Search', score: 71.8, logo: fav('search.brave.com') }
+      { name: 'Boomer',       score: null, logo: 'images/boomer.png', soma: true },
+      { name: 'Google',       score: null, logo: fav('google.com') },
+      { name: 'Bing',         score: null, logo: fav('bing.com') },
+      { name: 'DuckDuckGo',   score: null, logo: fav('duckduckgo.com') },
+      { name: 'Brave Search', score: null, logo: fav('search.brave.com') }
     ]
   };
 
@@ -1276,9 +1275,9 @@
       <div class="bench-row${r.soma ? ' is-soma' : ''}">
         <div class="bench-row-top">
           <span class="bench-name"><img class="bench-logo" src="${r.logo}" alt="" onerror="this.style.visibility='hidden'">${r.name}</span>
-          <span class="bench-score">${r.score}%</span>
+          <span class="bench-score">${r.score === null ? 'Pending' : r.score + '%'}</span>
         </div>
-        <div class="bench-track"><div class="bench-fill" style="--c:${benchColors[i % benchColors.length]}" data-w="${r.score}"></div></div>
+        <div class="bench-track"><div class="bench-fill" ${r.score === null ? 'hidden' : ''} style="--c:${benchColors[i % benchColors.length]}" data-w="${r.score ?? 0}"></div></div>
       </div>`).join('');
   });
 
@@ -1292,11 +1291,26 @@
 
   // AI image creator: tiles fan in when the section scrolls into view
   const arcStage = document.getElementById('arc-stage');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries, obs) => {
-      if (entries[0].isIntersecting) { arcStage.classList.add('in'); obs.disconnect(); }
-    }, { threshold: 0.2 }).observe(arcStage);
-  } else { arcStage.classList.add('in'); }
+  // Photos travel along the arc from the first spot to their own as you scroll
+  arcStage.classList.add('in');
+  const tiles = [...arcStage.querySelectorAll('.arc-tile')];
+  const spots = tiles.map(t => ['--x', '--y', '--r'].map(k => parseFloat(t.style.getPropertyValue(k))));
+  const moveTiles = () => {
+    const still = window.matchMedia('(max-width: 900px), (prefers-reduced-motion: reduce)').matches;
+    const vh = window.innerHeight, last = spots.length - 1;
+    const p = still ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - arcStage.getBoundingClientRect().top) / (vh * 0.75)));
+    tiles.forEach((tile, i) => {
+      const at = Math.max(0, p * last - (last - i));
+      const from = Math.floor(at), to = Math.min(last, from + 1), f = at - from;
+      const [x, y, r] = spots[from].map((v, k) => v + (spots[to][k] - v) * f);
+      tile.style.setProperty('--x', x + '%');
+      tile.style.setProperty('--y', y + '%');
+      tile.style.setProperty('--r', r + 'deg');
+    });
+  };
+  window.addEventListener('scroll', moveTiles, { passive: true });
+  window.addEventListener('resize', moveTiles);
+  moveTiles();
 
   // Capabilities Dashboard Interactivity
   const dashData = {
@@ -1375,5 +1389,5 @@
 
 </script>
 
-</body>
-</html>
+
+</body></html>
